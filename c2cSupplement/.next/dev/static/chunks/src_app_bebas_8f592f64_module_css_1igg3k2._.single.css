@@ -1,0 +1,29 @@
+/* [project]/src/app/bebas_8f592f64.module.css [app-client] (css) */
+@font-face {
+  font-family: bebas;
+  src: url("../media/BebasNeue_Regular-s.p.2w6e6n91awk1s.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: bebas Fallback;
+  src: local(Arial);
+  ascent-override: 116.72%;
+  descent-override: 38.91%;
+  line-gap-override: 0.0%;
+  size-adjust: 77.11%;
+}
+
+.bebas_8f592f64-module__w9ei3a__className {
+  font-family: bebas, bebas Fallback;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.bebas_8f592f64-module__w9ei3a__variable {
+  --font-bebas-local: "bebas", "bebas Fallback";
+}
+
+/*# sourceMappingURL=src_app_bebas_8f592f64_module_css_1igg3k2._.single.css.map*/

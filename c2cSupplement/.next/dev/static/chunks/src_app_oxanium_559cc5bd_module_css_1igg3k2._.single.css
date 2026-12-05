@@ -1,0 +1,28 @@
+/* [project]/src/app/oxanium_559cc5bd.module.css [app-client] (css) */
+@font-face {
+  font-family: oxanium;
+  src: url("../media/Oxanium_VariableFont_wght-s.p.0asl6x2ie-44n.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 200 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: oxanium Fallback;
+  src: local(Arial);
+  ascent-override: 77.43%;
+  descent-override: 20.58%;
+  line-gap-override: 24.5%;
+  size-adjust: 102.03%;
+}
+
+.oxanium_559cc5bd-module__Fr25_W__className {
+  font-family: oxanium, oxanium Fallback;
+  font-style: normal;
+}
+
+.oxanium_559cc5bd-module__Fr25_W__variable {
+  --font-oxanium-local: "oxanium", "oxanium Fallback";
+}
+
+/*# sourceMappingURL=src_app_oxanium_559cc5bd_module_css_1igg3k2._.single.css.map*/

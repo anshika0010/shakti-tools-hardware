@@ -1,12 +1,16 @@
 // Non-www -> www pe 301 redirect hota hai, isliye sitemap mein www wala URL hi use karein
 const BASE_URL = 'https://www.shaktitoolsandhardwarestore.com'
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? `${BASE_URL}/api`
+const API_URL = process.env.NEXT_PUBLIC_API_URL || `${BASE_URL}/api`
 
 export const revalidate = 3600 // 1 ghanta
 
 async function fetchJSON(path) {
   try {
-    const res = await fetch(`${API_URL}${path}`, { next: { revalidate: 3600 } })
+    // 10 sec timeout: API slow/down ho to sitemap build ko atka ke fail na kare
+    const res = await fetch(`${API_URL}${path}`, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(10000),
+    })
     if (!res.ok) return null
     return await res.json()
   } catch {

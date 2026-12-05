@@ -1,12 +1,12 @@
 const BASE_URL = 'https://www.shaktitoolsandhardwarestore.com'
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? `${BASE_URL}/api`
+const API_URL = process.env.NEXT_PUBLIC_API_URL || `${BASE_URL}/api`
 
 export const revalidate = 86400
 
 export async function GET() {
   let categories = []
   try {
-    const res = await fetch(`${API_URL}/categories`, { next: { revalidate: 86400 } })
+    const res = await fetch(`${API_URL}/categories`, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(10000) })
     if (res.ok) {
       const json = await res.json()
       categories = json.data ?? json ?? []

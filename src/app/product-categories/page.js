@@ -3,12 +3,15 @@ import { getSEOMetadata, getJSONLD } from "@/lib/seo";
 import { getPageSeo } from "@/apiService/api";
 import ProductCategoriesPageClient from "./ProductCategory";
 
+// SEO na mile (API down / env missing) to bhi page aur build fail na ho
 const getSEO = cache(async () => {
-  const response = await getPageSeo("category");
-
-  return (
-    response?.pageSeo||null
-  );
+  try {
+    const response = await getPageSeo("category");
+    return response?.pageSeo || null;
+  } catch (error) {
+    console.error("Product categories SEO error:", error?.message || error);
+    return null;
+  }
 });
 
 export async function generateMetadata() {
