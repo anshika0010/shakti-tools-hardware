@@ -12,12 +12,12 @@ import {
 } from "lucide-react";
 import { sendContactMessageApi } from "@/redux/features/contact/contactApi";
 
-export default function ContactPage() {
+export default function ContactPage({ initialSubject = "" }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    subject: "",
+    subject: initialSubject,
     message: "",
   });
 
@@ -237,9 +237,12 @@ export default function ContactPage() {
                     Call Us
                   </p>
 
-                  <p className="mt-1 font-oxanium text-sm font-semibold text-text-primary">
-                    You can request a call back
-                  </p>
+                  <a
+                    href="tel:+919899588444"
+                    className="mt-1 block font-oxanium text-sm font-semibold text-text-primary transition hover:text-primary"
+                  >
+                    +91 98995 88444
+                  </a>
                 </div>
 
               </div>
@@ -311,8 +314,9 @@ export default function ContactPage() {
                     Location
                   </p>
 
-                  <p className="mt-1 font-oxanium text-sm font-semibold text-text-primary">
-                    India
+                  <p className="mt-1 font-oxanium text-sm font-semibold leading-6 text-text-primary">
+                    303 &amp; 584, Old Lajpat Rai Market, Chandni Chowk,
+                    Delhi – 110006
                   </p>
                 </div>
 
@@ -562,6 +566,21 @@ export default function ContactPage() {
 
           </div>
 
+        </div>
+
+        {/* =================================================
+            MAP
+        ================================================= */}
+
+        <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+          <iframe
+            title="Shakti Tools & Hardware Store location"
+            src="https://maps.google.com/maps?q=28.657306,77.235805&z=16&hl=en&output=embed"
+            className="block h-[320px] w-full border-0 sm:h-[420px]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
       </div>
     </section>

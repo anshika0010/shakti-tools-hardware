@@ -714,53 +714,7 @@ function Brands() {
     );
 }
 
-function Promise() {
-    const promiseArray = ["Trusted brands", "Genuine tools", "Warranty-backed products", "Transparent pricing",
-        "Expert guidance", "Safe payments", "Delivery across India", "Reliable after-sales support",
-        "Bulk order support",
-    ];
 
-    return (
-        <section className="w-full bg-slate-50 pt-10 px-4">
-            <div className="max-w-5xl mx-auto flex flex-col items-center gap-10">
-                <div className="flex flex-col items-center gap-4 text-center max-w-2xl">
-                    <h6 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
-                        The Shakti Tools & Hardware Store Promise
-                    </h6>
-                    <p className="text-slate-600 text-[15px] md:text-lg leading-relaxed">
-                        You can expect Shakti Tools & Hardware Store to provide:
-                    </p>
-                </div>
-
-                <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {promiseArray.map((promise) => (
-                        <div
-                            key={promise}
-                            className="flex items-center gap-3 bg-white border border-slate-200 border-l-4 border-l-[#E3A008] rounded-lg px-4 py-3"
-                        >
-                            <BadgeCheck
-                                className="text-[#E3A008] shrink-0"
-                                size={20}
-                                strokeWidth={2.5}
-                            />
-                            <span className="text-sm md:text-[15px] font-medium text-slate-800">
-                                {promise}
-                            </span>
-                        </div>
-                    ))}
-                </div>
-
-                <div className="w-full max-w-3xl border-l-4 border-[#E3A008] bg-white rounded-r-xl shadow-sm px-5 py-5 md:px-8 md:py-6">
-                    <p className="text-[15px] md:text-lg text-slate-700 leading-relaxed">
-                        For over 50 years, our promise has stayed the same: genuine tools,
-                        honest prices and support you can rely on. Explore our range online
-                        or visit us in Old Lajpat Rai Market, Chandni Chowk.
-                    </p>
-                </div>
-            </div>
-        </section>
-    );
-}
 
 
 function FAQ() {
@@ -902,7 +856,7 @@ export function ShortInform() {
             <section className="w-full bg-gradient-to-b from-white to-slate-50 px-1 md:px-4 py-4 md:py-12 sm:px-6 sm:py-10 lg:px-8">
                 <div className="mx-auto flex max-w-6xl flex-col items-center">
 
-                    <div className="mx-auto max-w-4xl">
+                    <div className="mx-auto max-w-6xl">
                         <div className="relative rounded-2xl border-l-4 border-[#E3A008] bg-white p-6 shadow-sm sm:p-8">
 
                             {/* <div className="absolute left-0 top-6 h-12 w-1 rounded-r-full bg-[#E3A008] sm:top-8" /> */}
@@ -917,88 +871,14 @@ export function ShortInform() {
                         </div>
                     </div>
 
-                    {isExpanded && (
-                        <div className="mt-5 grid w-full max-w-4xl grid-cols-1 gap-4 md:grid-cols-2">
-                            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-yellow-200 hover:shadow-md">
-                                <div className="mb-4 flex items-center gap-3">
-                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-yellow-50">
-                                        <span className="text-sm font-bold text-[#E3A008]">
-                                            01
-                                        </span>
-                                    </div>
-
-                                    <h3 className="text-base font-bold text-slate-900">
-                                        Trusted Products
-                                    </h3>
-                                </div>
-
-                                <p className="text-sm leading-6 text-slate-600">
-                                    With over 50 years of experience and two convenient locations
-                                    in Old Lajpat Rai Market, Chandni Chowk, we provide genuine
-                                    tools, transparent pricing and reliable after-sales support.
-                                </p>
-                            </div>
-
-                            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-yellow-200 hover:shadow-md">
-                                <div className="mb-4 flex items-center gap-3">
-                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-yellow-50">
-                                        <span className="text-sm font-bold text-[#E3A008]">
-                                            02
-                                        </span>
-                                    </div>
-
-                                    <h3 className="text-base font-bold text-slate-900">
-                                        Complete Range
-                                    </h3>
-                                </div>
-
-                                <p className="text-sm leading-6 text-slate-600">
-                                    From screwdrivers, pliers and cutters to drills, grinders,
-                                    soldering irons and smoke absorbers, we stock essential tools
-                                    for electrical, electronics and industrial work.
-                                </p>
-                            </div>
-                        </div>
-                    )}
+                 
                 </div>
             </section>
 
-            {isExpanded && (
-                <div className="w-full">
-                    <WhyChooseC2C />
-                    <ProductRange />
-                    <Quality />
-                    <LifeStyle />
-                    <Trusted />
-                    <Categories />
-                    <Brands />
-                    <Promise />
-                    <FAQ />
-                </div>
-            )}
+       
+       
 
-            <div className="flex justify-center bg-slate-50 px-4 pb-2 md:pb-12 md:pt-2 sm:pb-16">
-                <button
-                    type="button"
-                    onClick={() => setIsExpanded(!isExpanded)}
-                    className="group flex items-center gap-2 rounded-xl bg-[#E3A008] px-7 py-3 text-sm font-semibold text-[#111111] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B8860B] hover:shadow-lg active:translate-y-0 sm:px-8 sm:py-3.5 sm:text-base"
-                >
-                    <span>{isExpanded ? "Read Less" : "Read More"}</span>
-
-                    <svg
-                        className={`h-4 w-4 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""
-                            }`}
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    >
-                        <path d="m6 9 6 6 6-6" />
-                    </svg>
-                </button>
-            </div>
+        
         </div>
     );
 }

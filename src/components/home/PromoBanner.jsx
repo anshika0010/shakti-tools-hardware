@@ -68,7 +68,7 @@ export default function PromoBanner() {
 
   const bannerLink =
     banner?.link ||
-    "/products";
+    "/shop";
 
   return (
     <section className="bg-background py-5 sm:py-8 lg:py-10">

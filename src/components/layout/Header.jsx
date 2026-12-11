@@ -23,12 +23,13 @@ import { getWishItem } from "@/redux/features/wish/wishAction";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Shop", href: "/products" },
+  { label: "Shop", href: "/shop" },
   { label: "Categories", href: "/product-categories", dropdown: true },
  
   { label: "Blog", href: "/blogs" },
   { label: "About Us", href: "/about-us" },
    { label: "FAQs", href: "/faq" },
+  { label: "Bulk Inquiry", href: "/contact" },
 ];
 
 function getArrayFromState(value) {
@@ -388,7 +389,7 @@ export default function Header() {
     setSearchResults([]);
 
     router.push(
-      `/products/${encodeURIComponent(slug)}`
+      `/shop/${encodeURIComponent(slug)}`
     );
   };
 
@@ -407,7 +408,7 @@ export default function Header() {
     }
 
     router.push(
-      `/products?search=${encodeURIComponent(
+      `/shop?search=${encodeURIComponent(
         query
       )}`
     );
@@ -419,7 +420,7 @@ export default function Header() {
     <>
       <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 font-oxanium backdrop-blur-md">
         <div className="mx-auto w-full max-w-[1700px] px-4 sm:px-6 lg:px-8">
-          <div className="relative flex h-[76px] items-center">
+          <div className="flex items-center gap-3 py-3 sm:gap-5 xl:gap-10">
 
             <button
               type="button"
@@ -431,147 +432,131 @@ export default function Header() {
               <Menu className="h-6 w-6 transition-transform duration-300 group-hover:scale-105" />
             </button>
 
-            <nav className="hidden items-center gap-5 xl:flex 2xl:gap-8">
-              {navItems.map((item) => {
-                const active = isActive(item.href);
-
-                if (item.dropdown) {
-                  return <CategoryDropdown key={item.label} active={active} />;
-                }
-
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className={`relative whitespace-nowrap text-sm font-bold uppercase tracking-wide transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:text-primary hover:after:w-full ${active
-                      ? "text-primary after:w-full"
-                      : "text-text-primary after:w-0"
-                      }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
+            {/* Logo + company name (left, spans both rows) */}
             <Link
               href="/"
-              className="absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 xl:gap-3"
+              className="flex shrink-0 items-center gap-2 xl:gap-3"
             >
               <Image
                 src="/images/shaktit&h.webp"
                 alt="Shakti Tools & Hardware Store"
                 width={499}
                 height={199}
-                sizes="(min-width: 1280px) 131px, (min-width: 640px) 111px, 100px"
+                sizes="(min-width: 1280px) 176px, (min-width: 640px) 121px, 100px"
                 loading="eager"
-                className="h-10 w-auto object-contain sm:h-11 xl:h-13"
+                className="h-10 w-auto object-contain sm:h-12 xl:h-[70px]"
               />
-              <span className="hidden whitespace-nowrap text-sm font-bold leading-tight text-text-primary sm:block xl:text-base">
+              <span className="hidden whitespace-nowrap text-sm font-bold leading-tight text-text-primary sm:block xl:text-lg">
                 Shakti Tools &amp; Hardware Store<sup className="text-[0.6em]">®</sup>
               </span>
             </Link>
 
-            <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-2 xl:gap-5">
+            {/* Right side: two rows */}
+            <div className="ml-auto flex min-w-0 flex-1 flex-col xl:gap-3">
 
-              <div
-                ref={desktopSearchRef}
-                className="relative hidden min-w-0 md:block"
-              >
-                <form
-                  onSubmit={handleSearchSubmit}
-                  className="relative"
+              {/* Top row: search + icons */}
+              <div className="flex min-w-0 items-center justify-end gap-2 sm:gap-3 xl:gap-5">
+                <div
+                  ref={desktopSearchRef}
+                  className="relative hidden min-w-0 flex-1 md:block md:max-w-[420px] xl:max-w-[640px]"
                 >
-                  <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-text-muted" />
+                  <form
+                    onSubmit={handleSearchSubmit}
+                    className="relative"
+                  >
+                    <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-text-muted" />
 
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={handleSearchChange}
-                    onFocus={handleSearchFocus}
-                    placeholder="Search products..."
-                    className="
-                h-11
-                w-[180px]
-                rounded-full
-                border
-                border-border
-                bg-white
-                pl-10
-                pr-4
-                text-xs
-                font-semibold
-                text-text-primary
-                outline-none
-                transition-colors
-                focus:border-primary
-                lg:w-[220px]
-                xl:h-12
-                xl:w-[230px]
-                xl:pl-12
-                xl:pr-5
-                xl:text-sm
-                2xl:w-[320px]
-              "
-                  />
-                </form>
+                    <input
+                      type="search"
+                      value={searchQuery}
+                      onChange={handleSearchChange}
+                      onFocus={handleSearchFocus}
+                      placeholder="Search products..."
+                      className="h-11 w-full rounded-full border border-border bg-white pl-11 pr-5 text-xs font-semibold text-text-primary outline-none transition-colors focus:border-primary xl:text-sm"
+                    />
+                  </form>
 
-                {searchOpen && (
-                  <SearchDropdown
-                    results={searchResults}
-                    loading={searchLoading}
-                    query={searchQuery}
-                    onProductClick={handleProductClick}
-                    onClose={() => setSearchOpen(false)}
-                  />
-                )}
+                  {searchOpen && (
+                    <SearchDropdown
+                      results={searchResults}
+                      loading={searchLoading}
+                      query={searchQuery}
+                      onProductClick={handleProductClick}
+                      onClose={() => setSearchOpen(false)}
+                    />
+                  )}
+                </div>
+
+                <Link
+                  href="/wishlist"
+                  aria-label={`Wishlist${wishlistCount
+                    ? `, ${wishlistCount} items`
+                    : ""
+                    }`}
+                  className="relative flex h-11 w-10 shrink-0 items-center justify-center rounded-full text-text-primary transition-all duration-300 hover:bg-primary hover:text-[#111111]"
+                >
+                  <Heart className="h-6 w-6" />
+
+                  {wishlistCount > 0 && (
+                    <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold leading-none text-[#111111]">
+                      {wishlistCount > 99
+                        ? "99+"
+                        : wishlistCount}
+                    </span>
+                  )}
+                </Link>
+
+                <Link
+                  href="/account"
+                  aria-label="Login / Account"
+                  className="relative flex h-11 w-10 shrink-0 items-center justify-center rounded-full text-text-primary transition-all duration-300 hover:bg-primary hover:text-[#111111]"
+                >
+                  <User className="h-6 w-6" />
+                </Link>
+
+                <Link
+                  href="/cart"
+                  aria-label={`Cart${cartCount
+                    ? `, ${cartCount} items`
+                    : ""
+                    }`}
+                  className="relative flex h-11 w-10 shrink-0 items-center justify-center rounded-full text-text-primary transition-all duration-300 hover:bg-primary hover:text-[#111111]"
+                >
+                  <ShoppingCart className="h-6 w-6" />
+
+                  {cartCount > 0 && (
+                    <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold leading-none text-[#111111]">
+                      {cartCount > 99
+                        ? "99+"
+                        : cartCount}
+                    </span>
+                  )}
+                </Link>
               </div>
 
-              <Link
-                href="/wishlist"
-                aria-label={`Wishlist${wishlistCount
-                  ? `, ${wishlistCount} items`
-                  : ""
-                  }`}
-                className="relative flex h-11 w-8 shrink-0 items-center justify-center rounded-full text-text-primary transition-all duration-300 hover:bg-primary hover:text-[#111111]"
-              >
-                <Heart className="h-6 w-6" />
+              {/* Bottom row: nav links */}
+              <nav className="hidden items-center justify-end gap-6 xl:flex 2xl:gap-12 mx-12 mr-8">
+                {navItems.map((item) => {
+                  const active = isActive(item.href);
 
-                {wishlistCount > 0 && (
-                  <span className="absolute -right-2 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold leading-none text-[#111111]">
-                    {wishlistCount > 99
-                      ? "99+"
-                      : wishlistCount}
-                  </span>
-                )}
-              </Link>
+                  if (item.dropdown) {
+                    return <CategoryDropdown key={item.label} active={active} />;
+                  }
 
-              <Link
-                href="/cart"
-                aria-label={`Cart${cartCount
-                  ? `, ${cartCount} items`
-                  : ""
-                  }`}
-                className="relative flex h-11 w-8 shrink-0 items-center justify-center rounded-full text-text-primary transition-all duration-300 hover:bg-primary hover:text-[#111111]"
-              >
-                <ShoppingCart className="h-6 w-6" />
-
-                {cartCount > 0 && (
-                  <span className="absolute -right-2 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold leading-none text-[#111111]">
-                    {cartCount > 99
-                      ? "99+"
-                      : cartCount}
-                  </span>
-                )}
-              </Link>
-
-              <Link
-                href="/account"
-                aria-label="Account"
-                className="relative flex h-11 w-8 shrink-0 items-center justify-center rounded-full text-text-primary transition-all duration-300 hover:bg-primary hover:text-[#111111]"
-              >
-                <User className="h-6 w-6" />
-              </Link>
+                  return (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className={`relative whitespace-nowrap text-md font-bold uppercase tracking-wide transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:text-primary hover:after:w-full ${active
+                        ? "text-primary after:w-full"
+                        : "text-text-primary after:w-0"
+                        }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
             </div>
           </div>
 
@@ -694,7 +679,7 @@ function SearchDropdown({ results,loading,query,onProductClick,onClose,mobile = 
         border-[#E5E5E5]
         bg-white
         shadow-[0_15px_50px_rgba(0,0,0,0.15)]
-        ${mobile ? "w-full" : "w-[360px]"}
+        ${mobile ? "w-full" : "w-full min-w-[360px]"}
       `}
     >
 
@@ -803,7 +788,7 @@ function SearchDropdown({ results,loading,query,onProductClick,onClose,mobile = 
 
       {!loading && results.length > 0 && (
         <Link
-          href={`/products?search=${encodeURIComponent(
+          href={`/shop?search=${encodeURIComponent(
             query.trim()
           )}`}
           onClick={onClose}

@@ -55,10 +55,10 @@ export default function ProductSlider({
 
   const viewAllHref = () => {
     if (eyebrow === "You May Also Like") {
-      return "/products";
+      return "/shop";
     }
 
-    return `/products?search=${encodeURIComponent(eyebrow || "")}`;
+    return `/shop?search=${encodeURIComponent(eyebrow || "")}`;
   };
 
   const [scrollProgress, setScrollProgress] = useState(0);

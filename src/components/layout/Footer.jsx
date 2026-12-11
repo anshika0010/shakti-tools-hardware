@@ -10,7 +10,7 @@ const brandLinks = [
   { label: "Blog", href: "/blogs" },
   { label: "Social Media", href: "#follow-us" },
   { label: "FAQ's", href: "/faq" },
-  { label: "Price Lists", href: "/products" },
+  { label: "Price Lists", href: "/shop" },
   { label: "Login", href: "/login" },
 ];
 

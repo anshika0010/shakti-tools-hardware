@@ -25,9 +25,13 @@ export async function generateMetadata() {
 }
 
 
-export default async function Contact() {
+export default async function Contact({ searchParams }) {
 
   const seo = await getContactSEO();
+
+  // Prefill subject when arriving from a "Bulk Inquiry" link (?subject=...)
+  const { subject } = (await searchParams) || {};
+  const initialSubject = typeof subject === "string" ? subject : "";
 
   const jsonld = getJSONLD(seo);
 
@@ -44,7 +48,7 @@ export default async function Contact() {
       )}
 
       <main className="min-h-screen bg-[#0B0B0B] text-white">
-        <ContactPage />
+        <ContactPage initialSubject={initialSubject} />
       </main>
     </>
   );

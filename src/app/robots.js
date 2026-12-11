@@ -12,7 +12,6 @@ export default function robots() {
           '/checkout',
           '/account',
           '/order/',
-          '/_next/',
           '/*?*sort=',
           '/*?*page=',
         ],

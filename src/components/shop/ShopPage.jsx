@@ -1664,7 +1664,7 @@ export default function ShopPage() {
       });
 
       router.replace(
-        "/products"
+        "/shop"
       );
     };
 
@@ -1673,7 +1673,7 @@ export default function ShopPage() {
       setLoadedViewKey(null);
 
       router.replace(
-        "/products",
+        "/shop",
         {
           scroll: false,
         }
@@ -2728,10 +2728,13 @@ function FilterSidebar({
 }) {
   const router = useRouter();
 
+  const [expandedCategoryId, setExpandedCategoryId] =
+    useState(null);
+
   const handleRemoveFilter =
     () => {
       router.replace(
-        "/products"
+        "/shop"
       );
     };
 
@@ -2768,6 +2771,119 @@ function FilterSidebar({
       </div>
 
       <div>
+        <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-[#AAAAAA]">
+          Categories
+        </h3>
+
+        <div className="max-h-[360px] space-y-1 overflow-y-auto overscroll-contain pr-1">
+          {categories.map((category) => {
+            const hasChildren =
+              Array.isArray(category.children) &&
+              category.children.length > 0;
+
+            const active =
+              String(selectedCategory?.id) ===
+                String(category.id) &&
+              !selectedCategory?.parentId;
+
+            const childSelected =
+              selectedCategory?.parentId !== undefined &&
+              String(selectedCategory?.parentId) ===
+                String(category.id);
+
+            const expanded =
+              hasChildren &&
+              (childSelected ||
+                String(expandedCategoryId) ===
+                  String(category.id));
+
+            return (
+              <div key={category.id ?? "all"}>
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      selectCategory(category)
+                    }
+                    className={`flex min-w-0 flex-1 items-center gap-3 py-1.5 text-left text-sm transition ${active
+                      ? "font-semibold text-[#E3A008]"
+                      : "text-[#525252] hover:text-[#E3A008]"
+                      }`}
+                  >
+                    <span
+                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${active
+                        ? "border-[#E3A008] bg-[#E3A008]"
+                        : "border-[#A3A3A3]"
+                        }`}
+                    >
+                      {active && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                      )}
+                    </span>
+
+                    <span className="truncate">
+                      {category.name}
+                    </span>
+                  </button>
+
+                  {hasChildren && (
+                    <button
+                      type="button"
+                      aria-label={`${expanded ? "Collapse" : "Expand"} ${category.name}`}
+                      aria-expanded={expanded}
+                      onClick={() =>
+                        setExpandedCategoryId(
+                          expanded ? null : category.id
+                        )
+                      }
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-[#737373] transition hover:text-[#E3A008]"
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${expanded ? "rotate-180" : ""
+                          }`}
+                      />
+                    </button>
+                  )}
+                </div>
+
+                {expanded && (
+                  <div className="mb-1 ml-2 space-y-1 border-l border-[#E5E5E5] pl-4">
+                    {category.children.map((child) => {
+                      const childActive =
+                        String(selectedCategory?.id) ===
+                          String(child.id) &&
+                        String(selectedCategory?.parentId) ===
+                          String(category.id);
+
+                      return (
+                        <button
+                          key={child.id}
+                          type="button"
+                          onClick={() =>
+                            selectCategory({
+                              ...child,
+                              parentId: category.id,
+                              parentName: category.name,
+                            })
+                          }
+                          className={`block w-full truncate py-1 text-left text-[13px] transition ${childActive
+                            ? "font-semibold text-[#E3A008]"
+                            : "text-[#737373] hover:text-[#E3A008]"
+                            }`}
+                        >
+                          {child.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-6 border-t border-[#E5E5E5] pt-6">
         <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-[#AAAAAA]">
           Brands
         </h3>

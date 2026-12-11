@@ -979,7 +979,7 @@ export default function CartPage() {
           )}
 
           <Link
-            href="/products"
+            href="/shop"
             className="oxanium group mt-8 inline-flex h-13 items-center gap-3 rounded-xl bg-primary px-8 py-4 text-sm font-bold uppercase tracking-wide text-[#111111] shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover"
           >
             Start shopping
@@ -1041,7 +1041,7 @@ export default function CartPage() {
 
         <div className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-2.5 py-1  shadow-sm sm:p-3">
           <Link
-            href="/products"
+            href="/shop"
             className="oxanium group inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-[11px] font-bold uppercase tracking-wide text-text-primary transition hover:bg-surface hover:text-primary sm:px-5 sm:text-xs"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
@@ -1961,8 +1961,8 @@ function CartItem({
     price * quantity;
 
   const productHref = slug
-    ? `/products/${encodeURIComponent(slug)}`
-    : "/products";
+    ? `/shop/${encodeURIComponent(slug)}`
+    : "/shop";
 
   const variantDetails =
     getVariantDetails(item);

@@ -169,7 +169,7 @@ export default function ShopByGoal() {
             </div>
 
             <Link
-              href="/products"
+              href="/shop"
               className="group hidden shrink-0 items-center gap-2 text-xs font-black uppercase tracking-wide text-text-primary sm:flex"
             >
               <span className="border-b-2 border-primary pb-1">
@@ -235,7 +235,7 @@ export default function ShopByGoal() {
 
         <div className="mt-3 px-4 sm:hidden">
           <Link
-            href="/products"
+            href="/shop"
             className="group inline-flex items-center gap-2 text-xs font-black uppercase tracking-wide text-text-primary"
           >
             <span className="border-b-2 border-primary pb-1">

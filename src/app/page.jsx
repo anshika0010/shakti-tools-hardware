@@ -1,4 +1,35 @@
-import { getSEOMetadata, getJSONLD } from "@/lib/seo";
+import { getSEOMetadata, getJSONLD, SITE_NAME, SITE_URL } from "@/lib/seo";
+
+// Admin mein home page ka schema na ho to Google ko dukaan ki basic jaankari do
+const STORE_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "HardwareStore",
+    "@id": `${SITE_URL}/#store`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/images/shaktit%26h.webp`,
+    image: `${SITE_URL}/images/shaktit%26h.webp`,
+    telephone: "+91-9899588444",
+    email: "sths303@gmail.com",
+    priceRange: "₹₹",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "303 & 584, Old Lajpat Rai Market, Chandni Chowk",
+      addressLocality: "Delhi",
+      postalCode: "110006",
+      addressRegion: "DL",
+      addressCountry: "IN",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: SITE_URL,
+  },
+];
 import { getPageSeo } from "@/apiService/api";
 import { getBannersApi } from "@/redux/features/banner/bannerApi";
 import Main from "./main";
@@ -18,11 +49,11 @@ export async function generateMetadata() {
   try {
     const response = await getPageSeo("home");
 
-    metadata = await getSEOMetadata(response?.pageSeo);
+    metadata = await getSEOMetadata(response?.pageSeo, { canonical: "/" });
   } catch (error) {
     console.error("Home SEO error:", error);
 
-    metadata = await getSEOMetadata(null);
+    metadata = await getSEOMetadata(null, { canonical: "/" });
   }
 
   return {
@@ -49,7 +80,7 @@ export default async function Home() {
     seoResponse?.data ||
     seoResponse;
 
-  const jsonld = getJSONLD(seo);
+  const jsonld = getJSONLD(seo, STORE_SCHEMA);
 
   return (
     <>

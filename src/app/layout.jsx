@@ -29,8 +29,19 @@ const bebas = localFont({
 
 const GTM_ID = "GTM-KKX5KXQ5";
 
+// Jin pages ka admin mein SEO nahi bhara, unke liye default title/description
 export const metadata = {
   metadataBase: new URL("https://www.shaktitoolsandhardwarestore.com"),
+  title: "Shakti Tools & Hardware Store® | Buy Tools Online in India",
+  description:
+    "Buy multimeters, clamp meters, power tools, hand tools and measuring instruments online at Shakti Tools & Hardware Store®, Chandni Chowk, Delhi. Genuine brands, delivery across India.",
+  applicationName: "Shakti Tools & Hardware Store®",
+  openGraph: {
+    siteName: "Shakti Tools & Hardware Store®",
+    locale: "en_IN",
+    type: "website",
+  },
+  formatDetection: { telephone: false },
   verification: {
     google: "RFvLVQGYcdrWbl0ym9qHka13UuMJ7pIkCi2FYkgOIE0",
     yandex: "f136c752b8c30798",

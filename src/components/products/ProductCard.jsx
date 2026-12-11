@@ -137,8 +137,8 @@ export default function ProductCard({ product, isWishlisted }) {
   const formattedOriginalPrice = Number(originalPrice).toLocaleString("en-IN");
 
   const productHref = productSlug
-    ? `/products/${encodeURIComponent(productSlug)}`
-    : "/products";
+    ? `/shop/${encodeURIComponent(productSlug)}`
+    : "/shop";
 
   const handleAddToCart = async (e) => {
     e?.preventDefault();

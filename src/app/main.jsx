@@ -7,6 +7,7 @@ import Hero from "@/components/home/New-Hero";
 import OfferStrip from "@/components/home/OfferStrip";
 import ProductSlider from "@/components/home/ProductSlider";
 import ShopByCategory from "@/components/home/ShopByCategory";
+import CategoryIcons from "@/components/home/CategoryIcons";
 import BrandsSection from "@/components/home/BrandsSection";
 import PromoBanner from "@/components/home/PromoBanner";
 import WhyC2C from "@/components/home/WhyC2C";
@@ -71,9 +72,14 @@ export default function Home({ initialBanners }) {
 
   return (
     <main className="min-h-screen bg-white">
+      {/* Home page ka main heading (screen par nahi dikhta, Google aur screen readers ke liye) */}
+      <h1 className="sr-only">
+        Shakti Tools &amp; Hardware Store – Buy Tools, Multimeters &amp; Power Tools Online
+      </h1>
       {/* initialBanners agle step mein page.jsx se server par aayenge */}
       <OfferStrip />
       <Hero initialBanners={initialBanners} />
+      <CategoryIcons />
 
       {!isLoading && recentProducts.length > 0 && (
         <ProductSlider

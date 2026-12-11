@@ -515,7 +515,7 @@ function OrderItem({ order, expanded, onToggle, onCancel, cancelling, }) {
         className="w-full p-3 text-left active:bg-surface/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 sm:p-5"
       >
         <div className="flex items-start justify-between gap-2 sm:gap-3">
-          <div onClick={() => router.push(`/products/${order?.items[0]?.product?.slug}`)}
+          <div onClick={() => router.push(`/shop/${order?.items[0]?.product?.slug}`)}
             className="flex min-w-0 items-start gap-2.5 sm:gap-3">
             <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-surface sm:h-11 sm:w-11 sm:rounded-xl">
               <img
@@ -654,7 +654,7 @@ function OrderItem({ order, expanded, onToggle, onCancel, cancelling, }) {
 
                         return (
                           <div
-                          onClick={() => router.push(`/products/${item?.product?.slug}`)}
+                          onClick={() => router.push(`/shop/${item?.product?.slug}`)}
                             key={
                               item?.id ||
                               item?.productId ||
@@ -946,7 +946,7 @@ function MobileItemRow({ item, onBuyNow }) {
 
 
   return (
-    <div onClick={() => router.push(`/products/${item?.product?.slug}`)}
+    <div onClick={() => router.push(`/shop/${item?.product?.slug}`)}
       className="flex gap-2 rounded-lg bg-surface p-2">
       <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-card">
         <img

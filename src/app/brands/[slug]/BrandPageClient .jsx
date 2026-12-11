@@ -826,9 +826,10 @@ export default function BrandsDetails({initialBrandData = null,initialSlug = ""}
               {displayName}
             </p>
 
-            <h2 className="text-2xl font-black uppercase tracking-tight text-text-primary sm:text-3xl">
+            <h1 className="text-2xl font-black uppercase tracking-tight text-text-primary sm:text-3xl">
+              <span className="sr-only">{displayName} </span>
               Products
-            </h2>
+            </h1>
 
             <p className="mt-2 text-sm text-text-secondary">
               Showing{" "}

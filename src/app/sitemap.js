@@ -56,12 +56,12 @@ export default async function sitemap() {
 
   const staticPages = [
     { path: '', changeFrequency: 'daily', priority: 1 },
-    { path: '/products', changeFrequency: 'daily', priority: 0.9 },
+    { path: '/shop', changeFrequency: 'daily', priority: 0.9 },
     { path: '/product-categories', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/brands', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/blogs', changeFrequency: 'weekly', priority: 0.7 },
     { path: '/about-us', changeFrequency: 'yearly', priority: 0.4 },
-    { path: '/why-STAH', changeFrequency: 'yearly', priority: 0.4 },
+    { path: '/why-cost2cost', changeFrequency: 'yearly', priority: 0.4 },
     { path: '/contact', changeFrequency: 'yearly', priority: 0.4 },
     { path: '/faq', changeFrequency: 'monthly', priority: 0.4 },
     { path: '/shipping-policy', changeFrequency: 'yearly', priority: 0.2 },
@@ -99,7 +99,7 @@ export default async function sitemap() {
   const productPages = products
     .filter((p) => !p.status || p.status === 'active')
     .map((p) => ({
-      url: `${BASE_URL}/products/${p.slug}`,
+      url: `${BASE_URL}/shop/${p.slug}`,
       lastModified: toDate(p.updatedAt, p.createdAt),
       changeFrequency: 'weekly',
       priority: 0.8,

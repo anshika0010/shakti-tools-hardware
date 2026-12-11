@@ -385,7 +385,7 @@ export default function WishlistPage() {
     </p>
 
     <Link
-      href="/products"
+      href="/shop"
       className="mt-7 flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-oxanium text-sm font-bold uppercase tracking-wide text-[#111111] transition hover:bg-primary-hover hover:shadow-[0_8px_22px_rgba(227,160,8,0.20)]"
     >
       Continue Shopping
@@ -495,7 +495,7 @@ function WishlistCard({
       }`}
     >
       <div className="relative aspect-[4/3] w-full shrink-0 bg-white">
-        <Link href={`/products/${productSlug}`} className="absolute inset-0">
+        <Link href={`/shop/${productSlug}`} className="absolute inset-0">
           <Image
             src={image}
             alt={productName}
@@ -532,7 +532,7 @@ function WishlistCard({
         )}
 
         <Link
-          href={`/products/${productSlug}`}
+          href={`/shop/${productSlug}`}
           className="mt-0.5 line-clamp-1 font-oxanium text-sm font-semibold leading-5 text-text-primary transition hover:text-primary"
         >
           {productName}

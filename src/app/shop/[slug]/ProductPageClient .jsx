@@ -31,6 +31,7 @@ import { getRelateProduct } from "@/apiService/api";
 import FAQSection from "@/components/products/FAQSection";
 import ProductDescription from "@/components/products/ProductDescription";
 import ProductReviews from "@/components/products/ProductReviews";
+import { FaWhatsapp } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 
@@ -811,11 +812,11 @@ export default function ProductDetailsPage({
             The product may have been removed or the URL may be incorrect.
           </p>
           <Link
-            href="/products"
+            href="/shop"
             className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#E3A008] px-6 font-oxanium text-sm font-black uppercase tracking-wide text-[#111111] transition hover:bg-[#c91d1d]"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to Products
+            Back to Shop
           </Link>
         </div>
       </main>
@@ -836,10 +837,10 @@ export default function ProductDetailsPage({
               </Link>
               <span>/</span>
               <Link
-                href="/products"
+                href="/shop"
                 className="transition hover:text-[#E3A008]"
               >
-                Products
+                Shop
               </Link>
               <span>/</span>
               <Link
@@ -1003,6 +1004,18 @@ export default function ProductDetailsPage({
                     ({product.reviewCount}{" "}
                     {product.reviewCount === 1 ? "review" : "reviews"})
                   </span>
+
+                  <a
+                    href={`https://wa.me/919899588444?text=${encodeURIComponent(
+                      `Hi, I'd like to make a bulk inquiry for: ${product.name}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-auto inline-flex items-center gap-2 rounded-md bg-[#25D366] px-3 py-1.5 text-xs font-black uppercase tracking-wide text-white transition hover:bg-[#1EBE57]"
+                  >
+                    <FaWhatsapp className="h-4 w-4" />
+                    Bulk Inquiry
+                  </a>
                 </div>
 
                 <div className="mt-6 flex items-end gap-3">

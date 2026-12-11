@@ -225,7 +225,7 @@ export default function OverviewSection({
                 </button>
 
                 <Link
-                  href="/products"
+                  href="/shop"
                   className="group relative flex h-[48px] flex-1 items-center justify-center overflow-hidden rounded-[14px] bg-[#ed2428] px-3 text-white shadow-[0_8px_20px_rgba(237,36,40,0.25)] transition-all duration-300 hover:bg-white hover:text-[#111] hover:shadow-[0_8px_24px_rgba(0,0,0,0.15)] active:scale-[0.97] sm:h-[54px] sm:flex-none sm:w-[142px] sm:rounded-[17px] sm:px-4"
                 >
                   <span className="text-center text-[13px] font-bold leading-[1.15] pr-4 sm:pr-0 sm:text-[14px]">
@@ -305,7 +305,7 @@ export default function OverviewSection({
               </p>
 
               <Link
-                href="/products"
+                href="/shop"
                 className="oxanium mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-[#111] px-5 text-xs font-bold text-white transition hover:bg-[#E3A008] hover:text-[#111111]"
               >
                 Start Shopping
@@ -342,7 +342,7 @@ export default function OverviewSection({
           </div>
 
           <Link
-            href="/products"
+            href="/shop"
             className="oxanium relative inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#111] px-5 text-sm font-bold text-white transition hover:bg-white hover:text-[#111] sm:w-auto"
           >
             Browse Products

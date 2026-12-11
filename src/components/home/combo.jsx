@@ -149,7 +149,7 @@ export default function ProductSlider({
           </div>
 
           {/* <Link
-            href="/products"
+            href="/shop"
             className="group hidden shrink-0 items-center gap-2 rounded-lg px-4 py-2.5 text-[10px] font-black uppercase tracking-wide text-white transition-colors duration-300 sm:flex"
             style={{ backgroundColor: theme.accent }}
             onMouseEnter={(e) => {
@@ -244,7 +244,7 @@ export default function ProductSlider({
 
         <div className="mt-3 px-5 sm:hidden">
           <Link
-            href="/products"
+            href="/shop"
             className="group inline-flex items-center gap-2 text-xs font-black uppercase tracking-wide"
             style={{ color: theme.accentDark }}
           >

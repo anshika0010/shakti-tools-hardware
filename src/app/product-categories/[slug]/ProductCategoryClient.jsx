@@ -307,7 +307,7 @@ export default function ProductDetailsCategory({
           </p>
 
           <Link
-            href="/products"
+            href="/shop"
             className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-xs font-black uppercase tracking-wide text-[#111111] transition hover:opacity-90"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -332,7 +332,7 @@ export default function ProductDetailsCategory({
 
         <div className="relative mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
           <Link
-            href="/products"
+            href="/shop"
             className="mb-8 inline-flex items-center gap-2 text-xs font-black uppercase tracking-wide text-white/70 transition hover:text-primary"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -382,7 +382,7 @@ export default function ProductDetailsCategory({
           </div>
 
           <Link
-            href="/products"
+            href="/shop"
             className="group inline-flex items-center gap-2 text-xs font-black uppercase tracking-wide text-text-primary"
           >
             View All Products
@@ -434,7 +434,7 @@ export default function ProductDetailsCategory({
             </p>
 
             <Link
-              href="/products"
+              href="/shop"
               className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-xs font-black uppercase tracking-wide text-[#111111]"
             >
               Browse Products

@@ -191,7 +191,7 @@ export default function BlogsPage() {
   }
 
   return (
-    <section className="min-h-screen bg-background text-text-primary">
+    <section className="min-h-screen bg-background text-text-primary ">
       <div className="border-b border-border">
         <div className="mx-auto max-w-[1440px] px-5 py-4 sm:px-8 lg:px-10">
           <div className="flex items-center gap-2 font-oxanium text-xs uppercase tracking-[0.14em]">
@@ -211,7 +211,7 @@ export default function BlogsPage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-8 sm:px-8 lg:px-10 lg:pb-14 lg:pt-8">
+      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-8 sm:px-8 lg:px-10 lg:pb-14 lg:pt-8  ">
         <div className="max-w-3xl">
           <p className="mb-3 font-oxanium text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             Shakti Tools & Hardware Store Journal

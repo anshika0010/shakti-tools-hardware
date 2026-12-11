@@ -145,7 +145,7 @@ export default function AccountPage() {
             </div>
 
             <Link
-              href="/products"
+              href="/shop"
               className="oxanium mt-5 inline-block text-sm text-gray-500 underline underline-offset-4 hover:text-[#E3A008]"
             >
               Continue Shopping

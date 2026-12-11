@@ -1,7 +1,15 @@
 import { cache } from "react";
 
 import { getCategoryBySlug } from "@/apiService/api";
-import { getSEOMetadata, getJSONLD } from "@/lib/seo";
+import {
+  getSEOMetadata,
+  getJSONLD,
+  breadcrumbSchema,
+  usefulDescription,
+  toMetaDescription,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 
 import ProductCategoryClient from "./ProductCategoryClient";
 
@@ -59,10 +67,38 @@ export async function generateMetadata({ params }) {
     ? resolvedParams.slug[0]
     : resolvedParams?.slug;
 
-  const category = await getCategory(slug);
-  const normalize = await normalizeCategoryResponse(category)
+  const category = normalizeCategoryResponse(await getCategory(slug));
 
-  return getSEOMetadata(normalize.seo);
+  return getSEOMetadata(category?.seo, getCategorySeoFallback(category, slug));
+}
+
+// Admin mein SEO title/description khaali hon to category ke naam se banao
+function getCategorySeoFallback(category, slug) {
+  if (!category?.name) return {};
+
+  // Kai categories ka description sirf unka naam hai, wo meta description ke kaam ka nahi
+  const description =
+    usefulDescription(category.description) ||
+    `Buy ${category.name} online at the best price from ${SITE_NAME}, Chandni Chowk, Delhi. Genuine brands, delivery across India.`;
+
+  return {
+    title: `${category.name} - Buy Online | ${SITE_NAME}`,
+    description,
+    canonical: `/product-categories/${slug}`,
+    image: category.image || null,
+  };
+}
+
+function getCategorySchema(category, slug) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: category.name,
+    url: `${SITE_URL}/product-categories/${slug}`,
+    ...(toMetaDescription(category.description) && {
+      description: toMetaDescription(category.description, 500),
+    }),
+  };
 }
 
 export default async function CategoryDetailsPage({
@@ -78,7 +114,17 @@ export default async function CategoryDetailsPage({
 
   const category = await getCategory(slug);
 
-  const jsonld = getJSONLD(category?.seo);
+  const categoryInfo = normalizeCategoryResponse(category);
+
+  const jsonld = categoryInfo?.name
+    ? getJSONLD(categoryInfo.seo, getCategorySchema(categoryInfo, slug), [
+        breadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Categories", url: "/product-categories" },
+          { name: categoryInfo.name, url: `/product-categories/${slug}` },
+        ]),
+      ])
+    : null;
 
   return (
     <>
